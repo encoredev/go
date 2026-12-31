@@ -10,7 +10,7 @@ die () {
     exit 1
 }
 
-_(){ eval "$@" 2>&1 | sed "s/^/    /" ; return "${PIPESTATUS[0]}" ;}
+_(){ "$@" 2>&1 | sed "s/^/    /" ; return "${PIPESTATUS[0]}" ;}
 
 [ "$#" -eq 1 ] || die "Usage: $0 [go release]
 
@@ -27,6 +27,7 @@ set -e
 GO_VERSION="$1"
 RELEASE_BRANCH="$1"
 if [ "$GO_VERSION" != "master" ]; then
+  [[ "$GO_VERSION" =~ ^[0-9]+\.[0-9]+$ ]] || die "Expected a Go release branch (e.g. 1.27) or master"
   RELEASE_BRANCH="release-branch.go$GO_VERSION"
 fi
 
